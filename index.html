@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2D Shooter</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #050816;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+      }
+      .panel {
+        background: #11182f;
+        border: 2px solid #2d4f7d;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+      canvas {
+        display: block;
+        background: linear-gradient(to bottom, #0f1d3a 0%, #08111d 100%);
+        border-radius: 8px;
+      }
+      .hud {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+      .weapon-selector {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .weapon-btn {
+        border: 1px solid #4b6c8f;
+        background: #14243a;
+        color: #e2e8f0;
+        padding: 6px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .weapon-btn.active {
+        background: #4f8cff;
+        color: white;
+        border-color: #8dc2ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <canvas id="game" width="400" height="400"></canvas>
+      <div class="hud">
+        <div id="score">Score: 0</div>
+        <div id="wave">Wave: 1</div>
+        <div id="loadout">Loadout: Basic Blaster</div>
+      </div>
+      <div id="weaponSelector" class="weapon-selector">
+        <button class="weapon-btn active" data-weapon="basic" data-label="Basic Blaster">Basic</button>
+        <button class="weapon-btn" data-weapon="spread" data-label="Spread Shot">Spread</button>
+        <button class="weapon-btn" data-weapon="sniper" data-label="Sniper Rifle">Sniper</button>
+        <button class="weapon-btn" data-weapon="automatic" data-label="Automatic Rifle">Automatic</button>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
